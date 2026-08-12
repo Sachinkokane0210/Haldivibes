@@ -14,7 +14,6 @@ import {
   VolumeX,
   X
 } from "lucide-react";
-import { useActiveUsers } from "./useActiveUsers";
 
 const YOUTUBE_PLAYLIST_ID = "PLhcy6wNmBf_ECbWxKIerr5C1OMlBuiu3O";
 const YOUTUBE_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${YOUTUBE_PLAYLIST_ID}`;
@@ -58,8 +57,6 @@ function Artwork({ index = 0, large = false }) {
 export default function App() {
   const playerRef = useRef(null);
   const playerHostRef = useRef(null);
-
-  const activeUsers = useActiveUsers();
 
   const [ytReady, setYtReady] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -265,8 +262,8 @@ export default function App() {
 
         <div className="highway-status" aria-live="polite">
           <span className="status-dot" />
-          <strong>{activeUsers}</strong>
-          <span>{activeUsers === 1 ? "person is on the haldi" : "people are on the haldi"}</span>
+          <strong>LIVE</strong>
+          <span>Haldi playlist is playing</span>
         </div>
 
         {/* <button
