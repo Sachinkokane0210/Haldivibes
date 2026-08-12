@@ -564,6 +564,7 @@ button {
 }
 
 @media (max-width: 620px) {
+
   .topbar {
     height: 58px;
     padding: 0 16px;
@@ -578,6 +579,10 @@ button {
     padding: 28px 14px 45px;
   }
 
+  .brand-wrap{
+    margin-top: 100px;
+  }
+
   .brand-wrap h1 {
     font-size: clamp(62px, 20vw, 100px);
   }
@@ -587,31 +592,273 @@ button {
     font-size: 14px;
   }
 
+
+  /* =========================================
+     HALDI MUSIC PLAYER - MOBILE
+     ========================================= */
+
   .player-shell {
-    width: 96vw;
-    grid-template-columns: 48px 1fr auto;
-    gap: 8px;
-    border-radius: 24px;
-    padding: 8px;
+    width: calc(100vw - 30px);
+    max-width: 360px;
+
+    margin: 100px auto 0;
+
+    padding: 10px 12px;
+
+    border-radius: 20px;
+
+    box-sizing: border-box;
+
+    display: grid;
+
+    /*
+      Row 1:
+      [ artwork ] [ song information ] [ ]
+
+      Row 2:
+      [ controls..................... ] [ playlist ]
+    */
+
+    grid-template-columns: 48px minmax(0, 1fr) 24px;
+    grid-template-rows: auto auto;
+
+    column-gap: 9px;
+    row-gap: 8px;
+
+    align-items: center;
   }
 
-  .controls .icon-btn:first-child,
-  .controls .icon-btn:last-child,
-  .playlist-btn {
-    display: none;
+
+  /* =========================================
+     ALBUM ART
+     ========================================= */
+
+  .player-art {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .controls {
-    gap: 2px;
+  .player-art img {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: block;
+  }
+
+
+  /* =========================================
+     SONG INFORMATION
+     ========================================= */
+
+  .track-meta {
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    width: 100%;
   }
 
   .track-title {
-    font-size: 12px;
+    width: 100%;
+
+    font-size: 10px;
+    line-height: 1.25;
+    font-weight: 700;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .progress-row {
-    grid-template-columns: 25px minmax(45px, 1fr) 25px;
+  .track-artist {
+    margin-top: 2px;
+
+    font-size: 8px;
+    line-height: 1.2;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+
+
+  /* =========================================
+     PROGRESS
+     ========================================= */
+
+  .progress-row {
+    width: 100%;
+
+    margin-top: 5px;
+
+    display: grid;
+
+    /*
+      Time | progress | duration
+    */
+
+    grid-template-columns: 22px minmax(0, 1fr) 22px;
+
+    gap: 5px;
+
+    align-items: center;
+  }
+
+  .progress-row span {
+    font-size: 6px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    white-space: nowrap;
+  }
+
+  .progress-row span:last-child {
+    text-align: right;
+  }
+
+  .progress-row .progress {
+    width: 100%;
+
+    min-width: 0;
+
+    height: 3px;
+  }
+
+
+  /* =========================================
+     CONTROLS
+     ========================================= */
+
+  .controls {
+    grid-column: 1 / 3;
+    grid-row: 2;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    min-width: 0;
+  }
+
+
+  /* Shuffle / Previous / Next */
+
+  .controls .icon-btn {
+    width: 22px;
+    height: 22px;
+
+    min-width: 22px;
+    min-height: 22px;
+
+    padding: 0;
+
+    flex: 0 0 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  .controls .icon-btn svg {
+    width: 10px;
+    height: 10px;
+  }
+
+
+  /* =========================================
+     PLAY BUTTON
+     ========================================= */
+
+  .controls .play-btn {
+    width: 34px;
+    height: 34px;
+
+    min-width: 34px;
+    min-height: 34px;
+
+    flex: 0 0 34px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  .controls .play-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+
+  /* =========================================
+     PLAYLIST BUTTON
+     ========================================= */
+
+  .playlist-btn {
+    grid-column: 3;
+    grid-row: 2;
+
+    width: 24px;
+    height: 24px;
+
+    min-width: 24px;
+    min-height: 24px;
+
+    padding: 0;
+
+    margin: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+  }
+
+  .playlist-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+
+  /* =========================================
+     VOLUME
+     ========================================= */
+
+  .volume-control {
+    display: none;
+  }
+
+
+  /* =========================================
+     OTHER MOBILE SECTIONS
+     ========================================= */
 
   .hint {
     margin-top: 24px;
